@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6dce5">
+  <meta name="description" content="Новогодняя открытка для Даши — с любовью и нашими воспоминаниями.">
+  <title>С Новым годом, Даша ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--ink:#503a45;--muted:#987784;--rose:#c46f89;--pale:#f8e6eb;--paper:#fffaf9;--line:#ead4dc;--shadow:0 18px 48px rgba(111,66,82,.12)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:Manrope,system-ui,sans-serif;background:radial-gradient(ellipse at 9% 12%,#fff9 0 2%,transparent 23%),radial-gradient(ellipse at 88% 40%,#fff6 0 3%,transparent 25%),linear-gradient(145deg,#fae8ed 0%,#f4dce6 52%,#efdce8 100%);overflow-x:hidden}
+    button{font:inherit}
+    #snow{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+    .intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,rgba(251,231,237,.97),rgba(239,210,224,.97));transition:opacity .8s ease,visibility .8s ease}
+    .intro.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .intro-content{text-align:center;animation:appear 1s both}
+    .intro-overline{margin:0 0 24px;color:var(--rose);font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+    .open-card{display:flex;flex-direction:column;align-items:center;gap:19px;border:0;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .heart-wrap{position:relative;display:grid;place-items:center;width:clamp(142px,34vw,202px);aspect-ratio:1;filter:drop-shadow(0 16px 22px rgba(183,94,123,.24));transition:transform .28s ease}
+    .open-card:hover .heart-wrap{transform:scale(1.07) rotate(-3deg)}
+    .heart-wrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:heartbeat 1.65s ease-in-out infinite}
+    .heart-label{position:relative;z-index:1;max-width:70%;color:#fff;font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,4vw,1.45rem);font-weight:700;line-height:1.04;text-align:center;text-shadow:0 2px 8px rgba(120,49,72,.25)}
+    .open-caption{max-width:340px;margin:0;font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:600;line-height:1.06}
+    .open-hint{margin:4px 0 0;color:var(--muted);font-size:.76rem;letter-spacing:.06em}
+    @keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.055)}16%{transform:scale(1)}24%{transform:scale(1.035)}34%{transform:scale(1)}}
+    @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .page{width:min(100% - 32px,1040px);margin:0 auto;padding:36px 0 80px;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+    body.is-open .page{opacity:1;transform:none;pointer-events:auto}
+    .hero{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(320px,47vw,470px);padding:56px 26px;overflow:hidden;border:1px solid #fff9;border-radius:32px;background:linear-gradient(135deg,rgba(255,250,249,.79),rgba(255,244,247,.47));box-shadow:var(--shadow);text-align:center;backdrop-filter:blur(7px)}
+    .hero:before,.hero:after{position:absolute;z-index:-1;color:#d990a6;opacity:.18;font-size:clamp(90px,18vw,180px);line-height:1;content:'✳'}
+    .hero:before{top:-.16em;left:-.03em;transform:rotate(-12deg)}.hero:after{right:-.02em;bottom:-.2em;transform:rotate(18deg)}
+    .hero-inner{max-width:700px}
+    .eyebrow{margin:0 0 10px;color:var(--rose);font-size:.72rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
+    h1{margin:0;font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,15vw,9rem);font-weight:600;letter-spacing:-.055em;line-height:.82}
+    .year{display:block;margin:20px 0 12px;color:#c47e94;font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,3.8rem);font-weight:700;letter-spacing:.18em}
+    .hero-message{max-width:510px;margin:18px auto 0;color:#694d59;font-family:'Cormorant Garamond',serif;font-size:clamp(1.35rem,4vw,2rem);line-height:1.3}
+    .section-heading{margin:46px 0 22px;text-align:center}
+    .section-heading p{margin:0 0 6px;color:var(--rose);font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+    h2{margin:0;font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,7vw,3.3rem);font-weight:600}
+    .hint{margin:8px 0 0;color:var(--muted);font-size:.83rem}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .memory{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;gap:14px;min-width:0;padding:13px;border:1px solid rgba(255,255,255,.92);border-radius:20px;background:rgba(255,250,249,.72);box-shadow:0 12px 32px rgba(111,66,82,.09);backdrop-filter:blur(7px)}
+    .photo{position:relative;min-width:0;min-height:170px;aspect-ratio:1/1;overflow:hidden;border:7px solid #fff;border-radius:13px;background:linear-gradient(140deg,#f6e5ea,#f2d8e2);box-shadow:0 5px 16px rgba(111,66,82,.1)}
+    .photo img{display:block;width:100%;height:100%;min-height:156px;object-fit:cover}
+    .photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:15px;text-align:center;color:#aa7787;pointer-events:none}
+    .photo-placeholder span{display:block;font-family:'Cormorant Garamond',serif;font-size:2.6rem;line-height:1}
+    .photo-placeholder small{display:block;margin-top:8px;font-size:.67rem;letter-spacing:.1em;text-transform:uppercase}
+    .upload-label{position:absolute;right:9px;bottom:9px;left:9px;display:flex;min-height:38px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid #fff9;border-radius:10px;background:rgba(255,250,249,.91);color:#754d5e;font-size:.72rem;font-weight:700;text-align:center;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,transform .2s}
+    .upload-label:hover{background:#fff;transform:translateY(-1px)}
+    .upload-label input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+    .caption{display:flex;min-width:0;min-height:160px;flex-direction:column;justify-content:center;padding:12px 5px}
+    .caption-number{margin:0 0 10px;color:#c88a9d;font-size:.65rem;font-weight:700;letter-spacing:.16em}
+    .caption-edit{min-height:76px;padding:8px 2px;border-bottom:1px dashed #d8b8c2;color:#684e59;font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.2vw,1.36rem);line-height:1.35;outline:none;overflow-wrap:anywhere}
+    .caption-edit:focus{border-bottom-color:var(--rose)}
+    .caption-edit:empty:before{color:#ae929b;content:attr(data-placeholder)}
+    .save-note{min-height:1em;margin:8px 0 0;color:#a78892;font-size:.63rem}
+    .closing{margin:55px 0 0;text-align:center;color:#765461;font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,4.5vw,2.1rem)}
+    .closing span{display:block;margin-top:8px;color:#c47e94;font-size:1.5rem}
+    .music-button{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;display:grid;width:52px;height:52px;place-items:center;border:1px solid #fff;border-radius:50%;background:rgba(190,105,131,.92);color:#fff;box-shadow:0 8px 22px #6f44543d;font-size:1.25rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+    .music-button:focus-visible,.open-card:focus-visible,.upload-label:focus-within{outline:3px solid #ae5975;outline-offset:4px}
+    .music-status{position:fixed;right:78px;bottom:max(29px,calc(env(safe-area-inset-bottom) + 13px));z-index:10;max-width:min(65vw,260px);color:#704e5b;font-size:.72rem;text-align:right;text-shadow:0 1px 5px white}
+    .storage-note{max-width:610px;margin:16px auto 0;color:#9b818b;font-size:.72rem;line-height:1.5;text-align:center}
+    @media(min-width:1000px){.gallery{gap:26px}.memory{gap:17px;padding:15px}}
+    @media(max-width:680px){.page{width:min(100% - 22px,520px);padding:11px 0 62px}.hero{min-height:350px;border-radius:24px;padding:44px 18px}.hero:before{top:-.08em;left:-.13em}.hero:after{right:-.11em;bottom:-.12em}.section-heading{margin:35px 0 18px}.gallery{grid-template-columns:1fr;gap:14px}.memory{grid-template-columns:minmax(0,1fr) minmax(0,.88fr);gap:10px;padding:10px;border-radius:17px}.photo{min-height:0;aspect-ratio:1/1;border-width:5px}.photo img{min-height:0}.upload-label{right:6px;bottom:6px;left:6px;min-height:35px;padding:7px 5px;font-size:.66rem}.caption{min-height:0;padding:8px 3px}.caption-number{margin-bottom:6px}.caption-edit{min-height:82px;padding:7px 1px;font-size:1.14rem}.save-note{font-size:.6rem}.closing{margin-top:42px}.music-button{width:48px;height:48px}}
+    @media(max-width:380px){.memory{grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:8px;padding:8px}.caption-edit{font-size:1.04rem}.caption-number{font-size:.58rem}.upload-label{font-size:.6rem}}
+    @media(orientation:landscape) and (max-height:520px){.intro{padding:10px}.intro-overline{margin-bottom:8px}.heart-wrap{width:105px}.open-card{gap:8px}.intro-content{display:grid;justify-items:center}.page{padding-top:12px}.hero{min-height:260px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#snow{display:none}}
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <section class="intro" id="intro" aria-label="Открытка для Даши">
+    <div class="intro-content">
+      <p class="intro-overline">маленькое новогоднее чудо</p>
+      <button class="open-card" id="openCard" type="button" aria-label="Открыть открытку: С новым годом, моя любовь">
+        <span class="heart-wrap" aria-hidden="true">
+          <svg viewBox="0 0 200 180" role="presentation"><defs><linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e895a9"/><stop offset="1" stop-color="#bd6683"/></linearGradient></defs><path fill="url(#heartGradient)" d="M100 169C88 158 15 105 15 56 15 25 37 8 63 8c18 0 31 10 37 25 7-15 20-25 38-25 27 0 48 18 48 48 0 49-73 102-86 113Z"/></svg>
+          <span class="heart-label">с новым годом,<br>моя любовь</span>
+        </span>
+        <span class="open-caption">Для тебя, Даша ♡</span>
+        <span class="open-hint">нажми на сердечко, чтобы открыть</span>
+      </button>
+    </div>
+  </section>
+
+  <audio id="music" loop preload="none"><source src="velosiped.mp3" type="audio/mpeg"></audio>
+  <button class="music-button" id="musicButton" type="button" aria-label="Включить музыку" title="Включить музыку">♫</button>
+  <div class="music-status" id="musicStatus" aria-live="polite"></div>
+
+  <main class="page" id="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">для самой любимой</p>
+        <h1>Даша</h1>
+        <span class="year">2027</span>
+        <p class="hero-message">Пусть новый год будет таким же тёплым и прекрасным, как ты. Спасибо за наши моменты ✨</p>
+      </div>
+    </header>
+    <section aria-labelledby="galleryTitle">
+      <div class="section-heading">
+        <p>наши маленькие мгновения</p>
+        <h2 id="galleryTitle">Шесть воспоминаний</h2>
+        <p class="hint">Добавь фото и напиши рядом то, что хочется сохранить</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="storage-note">Выбранные фотографии и подписи сохраняются только в этом браузере на этом устройстве.</p>
+    </section>
+    <footer class="closing">С Новым годом, моя любовь<span>♡</span></footer>
+  </main>
+
+  <script>
+    (()=>{
+      const intro=document.getElementById('intro');
+      const openCard=document.getElementById('openCard');
+      const audio=document.getElementById('music');
+      const musicButton=document.getElementById('musicButton');
+      const musicStatus=document.getElementById('musicStatus');
+      const gallery=document.getElementById('gallery');
+      const captionsKey='dasha-new-year-2027-captions';
+      const dbName='dasha-new-year-2027';
+      let dbPromise;
+
+      for(let index=1;index<=6;index++){
+        gallery.insertAdjacentHTML('beforeend',`<article class="memory">
+          <div class="photo" id="photo-${index}">
+            <div class="photo-placeholder" id="placeholder-${index}"><div><span>${String(index).padStart(2,'0')}</span><small>твоё фото<br>нажми, чтобы добавить</small></div></div>
+            <img id="image-${index}" alt="Воспоминание ${index}" hidden>
+            <label class="upload-label">Добавить фото<input type="file" accept="image/*" data-photo="${index}" aria-label="Выбрать фото ${index}"></label>
+          </div>
+          <div class="caption">
+            <p class="caption-number">ВОСПОМИНАНИЕ ${String(index).padStart(2,'0')}</p>
+            <div class="caption-edit" contenteditable="true" role="textbox" aria-label="Подпись к фото ${index}" aria-multiline="true" data-caption="${index}" data-placeholder="Напиши здесь свой текст..." spellcheck="true"></div>
+            <p class="save-note" id="save-${index}" aria-live="polite">Нажми, чтобы добавить подпись</p>
+          </div>
+        </article>`);
+      }
+
+      function openDatabase(){
+        if(!('indexedDB' in window))return Promise.reject(new Error('Браузер не поддерживает локальное хранилище фото.'));
+        if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+          const request=indexedDB.open(dbName,1);
+          request.onupgradeneeded=()=>request.result.createObjectStore('photos');
+          request.onsuccess=()=>resolve(request.result);
+          request.onerror=()=>reject(request.error||new Error('Не удалось открыть хранилище фотографий.'));
+        });
+        return dbPromise;
+      }
+      async function storePhoto(index,blob){
+        const db=await openDatabase();
+        return new Promise((resolve,reject)=>{
+          const tx=db.transaction('photos','readwrite');
+          tx.objectStore('photos').put(blob,String(index));
+          tx.oncomplete=resolve;
+          tx.onerror=()=>reject(tx.error||new Error('Не удалось сохранить фотографию.'));
+          tx.onabort=()=>reject(tx.error||new Error('Сохранение фотографии отменено.'));
+        });
+      }
+      async function getPhoto(index){
+        const db=await openDatabase();
+        return new Promise((resolve,reject)=>{
+          const request=db.transaction('photos','readonly').objectStore('photos').get(String(index));
+          request.onsuccess=()=>resolve(request.result||null);
+          request.onerror=()=>reject(request.error||new Error('Не удалось загрузить фотографию.'));
+        });
+      }
+      async function preparePhoto(file){
+        if(!file.type.startsWith('image/'))throw new Error('Пожалуйста, выбери файл изображения.');
+        if('createImageBitmap' in window){
+          const bitmap=await createImageBitmap(file);
+          const scale=Math.min(1,1500/Math.max(bitmap.width,bitmap.height));
+          const canvas=document.createElement('canvas');
+          canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+          canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+          canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+          bitmap.close();
+          return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Не удалось обработать это фото.')),'image/jpeg',.84));
+        }
+        return file;
+      }
+      function showPhoto(index,blob){
+        const image=document.getElementById(`image-${index}`);
+        const placeholder=document.getElementById(`placeholder-${index}`);
+        if(image.dataset.url)URL.revokeObjectURL(image.dataset.url);
+        const url=URL.createObjectURL(blob);
+        image.src=url;image.dataset.url=url;image.hidden=false;placeholder.hidden=true;
+      }
+      function saveNote(index,text){
+        try{
+          const captions=JSON.parse(localStorage.getItem(captionsKey)||'{}');
+          captions[index]=text;
+          localStorage.setItem(captionsKey,JSON.stringify(captions));
+          document.getElementById(`save-${index}`).textContent='Сохранено на этом устройстве';
+        }catch(error){
+          document.getElementById(`save-${index}`).textContent='Не удалось сохранить. Освободи место в браузере и попробуй снова.';
+          console.error('Ошибка сохранения подписи:',error);
+        }
+      }
+      let savedCaptions={};
+      try{savedCaptions=JSON.parse(localStorage.getItem(captionsKey)||'{}')||{};}catch(error){console.error('Не удалось прочитать подписи:',error);}
+      document.querySelectorAll('[data-caption]').forEach(element=>{
+        const index=element.dataset.caption;
+        if(typeof savedCaptions[index]==='string'){
+          element.textContent=savedCaptions[index];
+          document.getElementById(`save-${index}`).textContent='Сохранено на этом устройстве';
+        }
+        element.addEventListener('input',()=>saveNote(index,element.innerText.trim()));
+      });
+      document.querySelectorAll('[data-photo]').forEach(input=>input.addEventListener('change',async()=>{
+        const file=input.files&&input.files[0];
+        if(!file)return;
+        const index=input.dataset.photo;
+        const note=document.getElementById(`save-${index}`);
+        note.textContent='Подготавливаю фото…';
+        try{
+          const blob=await preparePhoto(file);
+          await storePhoto(index,blob);
+          showPhoto(index,blob);
+          note.textContent='Фото сохранено на этом устройстве';
+        }catch(error){
+          note.textContent=error.message||'Не удалось сохранить фото.';
+          console.error('Ошибка загрузки фото:',error);
+        }finally{input.value='';}
+      }));
+      (async()=>{
+        try{
+          for(let index=1;index<=6;index++){
+            const blob=await getPhoto(index);
+            if(blob)showPhoto(index,blob);
+          }
+        }catch(error){
+          document.querySelectorAll('.save-note').forEach(note=>note.textContent='Фото сохраняются только в поддерживаемом браузере.');
+          console.error('Не удалось восстановить фото:',error);
+        }
+      })();
+
+      function updateMusicButton(){
+        const playing=!audio.paused;
+        musicButton.textContent=playing?'Ⅱ':'♫';
+        musicButton.setAttribute('aria-label',playing?'Выключить музыку':'Включить музыку');
+        musicButton.title=playing?'Выключить музыку':'Включить музыку';
+      }
+      async function playMusic(){
+        try{await audio.play();musicStatus.textContent='';}
+        catch(error){musicStatus.textContent='Нажми на ♫, чтобы включить музыку';console.info('Автовоспроизведение остановлено браузером:',error);}
+        updateMusicButton();
+      }
+      openCard.addEventListener('click',()=>{
+        intro.classList.add('is-hidden');
+        document.body.classList.add('is-open');
+        playMusic();
+      });
+      musicButton.addEventListener('click',async()=>{
+        if(audio.paused)await playMusic();
+        else{audio.pause();musicStatus.textContent='';updateMusicButton();}
+      });
+      audio.addEventListener('play',updateMusicButton);
+      audio.addEventListener('pause',updateMusicButton);
+      audio.addEventListener('error',()=>{musicStatus.textContent='Песня не загрузилась. Попробуй обновить страницу.';});
+
+      const canvas=document.getElementById('snow');
+      const context=canvas.getContext('2d');
+      let flakes=[];
+      function resizeSnow(){
+        const ratio=Math.min(window.devicePixelRatio||1,2);
+        canvas.width=Math.round(innerWidth*ratio);canvas.height=Math.round(innerHeight*ratio);
+        canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';
+        context.setTransform(ratio,0,0,ratio,0,0);
+        flakes=Array.from({length:Math.min(105,Math.floor(innerWidth/8))},()=>({
+          x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.65,
+          speed:Math.random()*.75+.3,sway:Math.random()*1.4+.3,phase:Math.random()*6.28
+        }));
+      }
+      function drawSnow(){
+        context.clearRect(0,0,innerWidth,innerHeight);
+        context.fillStyle='rgba(255,255,255,.8)';context.beginPath();
+        for(const flake of flakes){context.moveTo(flake.x+flake.r,flake.y);context.arc(flake.x,flake.y,flake.r,0,Math.PI*2);}
+        context.fill();
+        for(const flake of flakes){
+          flake.y+=flake.speed;flake.phase+=.012;flake.x+=Math.sin(flake.phase)*flake.sway*.12;
+          if(flake.y>innerHeight+6){flake.y=-6;flake.x=Math.random()*innerWidth;}
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      resizeSnow();window.addEventListener('resize',resizeSnow,{passive:true});
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)drawSnow();
+    })();
+  </script>
+</body>
+</html>
